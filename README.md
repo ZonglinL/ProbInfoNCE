@@ -1,6 +1,16 @@
 # ProbInfoNCE
 
+**Rethinking Cross-View Geo-Localization: A Probabilistic Motivation**
+
+Zonglin Lyu, Xiaohan Zhang, Yancheng Zhang, Guangyu Sun, Safwan Wshah, Chen Chen
+
 Training and evaluation code for ProbInfoNCE cross-view geo-localization on CAV-Geo, VIGOR, CVACT, and CVUSA.
+
+## Request dataset access
+
+1. Complete the **[CAV-Geo and VIGOR dataset access form](https://docs.google.com/forms/d/e/1FAIpQLSfOPR-MMp-gfvn1Sff6QFc4BFOShDRVi5dsJ5yNww1DRjW62g/viewform)**. Enter your full name, full university or research institution name, and institutional email. Review the non-commercial academic research and no-redistribution terms and select **Agree** to request access.
+2. The authors review requests manually. When approved, you will receive a read-only Hugging Face token and dataset download instructions by email.
+3. Run `hf auth login` in the environment used for dataset downloads and paste the token at the interactive prompt. Decline adding the token as a Git credential when prompted.
 
 ## Setup
 
@@ -14,12 +24,6 @@ python -m pip install -r requirements.txt
 ```
 
 Choose the PyTorch wheel for your CUDA setup if a different index is required.
-
-## Request dataset access
-
-1. Complete the [CAV-Geo and VIGOR dataset access form](https://docs.google.com/forms/d/e/1FAIpQLSfOPR-MMp-gfvn1Sff6QFc4BFOShDRVi5dsJ5yNww1DRjW62g/viewform). Enter your full name, full university or research institution name, and institutional email. Review the non-commercial academic research and no-redistribution terms and select **Agree** to request access.
-2. The authors review requests manually. When approved, you will receive a read-only Hugging Face token and dataset download instructions by email.
-3. Run `hf auth login` in the environment used for dataset downloads and paste the token at the interactive prompt. Decline adding the token as a Git credential when prompted.
 
 ## Download
 
