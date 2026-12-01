@@ -1,6 +1,7 @@
 from collections.abc import Mapping
 from pathlib import Path
 
+import numpy as np
 import timm
 import torch
 from safetensors.torch import load_file
@@ -12,7 +13,10 @@ from .config import OPTIMAL
 def tensor_state(path):
     if Path(path).suffix == ".safetensors":
         return load_file(str(path))
-    state = torch.load(path, map_location="cpu", weights_only=True)
+    # The released CAV checkpoints also carry NumPy's random generator state.
+    numpy_rng = (np.core.multiarray._reconstruct, np.ndarray, np.dtype, np.dtypes.UInt32DType)
+    with torch.serialization.safe_globals(list(numpy_rng)):
+        state = torch.load(path, map_location="cpu", weights_only=True)
     for key in ("model", "model_state_dict", "state_dict"):
         if isinstance(state, Mapping) and isinstance(state.get(key), Mapping):
             state = state[key]
