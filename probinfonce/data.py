@@ -113,7 +113,9 @@ def load_split(root, dataset, split, train=False):
 def geographic_neighbours(root, dataset, split, locations):
     if dataset in PAIRED:
         with (root / f"gps_dict_{split}.pkl").open("rb") as stream:
-            return pickle.load(stream)
+            neighbours = pickle.load(stream)
+        return {int(reference): [int(index) for index in nearby]
+                for reference, nearby in neighbours.items()}
     if dataset == "cvusa":
         metadata = root / "split_locations" / "all.csv"
         if not metadata.is_file():
