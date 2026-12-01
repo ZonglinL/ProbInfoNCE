@@ -13,13 +13,13 @@ python -m pip install torch==2.11.0 torchvision==0.26.0
 python -m pip install -r requirements.txt
 ```
 
-Choose the PyTorch wheel for your CUDA setup if a different index is required. [PyTorch installation guide](https://pytorch.org/get-started/locally/)
+Choose the PyTorch wheel for your CUDA setup if a different index is required.
 
-## Request access
+## Request dataset access
 
-1. Complete the [ProbInfoNCE data and checkpoint access form](https://docs.google.com/forms/d/e/1FAIpQLSfOPR-MMp-gfvn1Sff6QFc4BFOShDRVi5dsJ5yNww1DRjW62g/viewform). Enter your full name, full university or research institution name, and institutional email. Review the non-commercial academic research and no-redistribution terms and select **Agree** to request access.
-2. The authors review requests manually. When approved, you will receive the read-only Hugging Face token and download instructions separately by email.
-3. Run `hf auth login` in the environment used for downloads and paste the token at the interactive prompt. Decline adding the token as a Git credential when prompted.
+1. Complete the [CAV-Geo and VIGOR dataset access form](https://docs.google.com/forms/d/e/1FAIpQLSfOPR-MMp-gfvn1Sff6QFc4BFOShDRVi5dsJ5yNww1DRjW62g/viewform). Enter your full name, full university or research institution name, and institutional email. Review the non-commercial academic research and no-redistribution terms and select **Agree** to request access.
+2. The authors review requests manually. When approved, you will receive a read-only Hugging Face token and dataset download instructions by email.
+3. Run `hf auth login` in the environment used for dataset downloads and paste the token at the interactive prompt. Decline adding the token as a Git credential when prompted.
 
 ## Download
 
@@ -50,12 +50,7 @@ CVACT and CVUSA use the same horizontal panorama band in training and evaluation
 
 ### Released checkpoints
 
-Download all six checkpoints, or list the filenames you need after the repository name.
-
-```bash
-hf download ucfzl/geo_ckpts ACT.pth USA.pth CAV_same.pth CAV_cross.pth VIGOR_same.pth VIGOR_cross.pth \
-  --revision 8682d0c2bd3f714ea4e93c77c12580457ad4d2a2 --local-dir checkpoints
-```
+Download the weights you need and place the `.pth` files in `checkpoints/`. [ProbInfoNCE checkpoints on Hugging Face](https://huggingface.co/ucfzl/geo_ckpts)
 
 ## Train
 
