@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ProbInfoNCE and CAV-Geo for cross-view geo-localization across changes in weather and daylight.">
+  <title>ProbInfoNCE · Cross-View Geo-Localization</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./gallery.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar" id="top">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">◎</span>ProbInfoNCE</a>
+      <nav aria-label="Sections">
+        <a href="#method">Method</a>
+        <a href="#dataset">Dataset</a>
+        <a href="#results">Results</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <h1>Rethinking Cross-View Geo-Localization<span>A Probabilistic Motivation</span></h1>
+          <p class="authors"><span>Zonglin Lyu<sup>1</sup>,</span> <span>Xiaohan Zhang<sup>2</sup>,</span> <span>Yancheng Zhang<sup>1</sup>,</span> <span>Guangyu Sun<sup>1</sup>,</span> <span>Safwan Wshah<sup>2</sup>,</span> <span>Chen Chen<sup>1</sup></span></p>
+          <p class="affiliations"><span><sup>1</sup> University of Central Florida</span><span><sup>2</sup> University of Vermont</span></p>
+          <div class="resources" aria-label="Project resources">
+            <a class="resource" title="Paper link currently opens the project repository" href="https://github.com/ZonglinL/ProbInfoNCE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg>Paper</a>
+            <a class="resource" href="https://github.com/ZonglinL/ProbInfoNCE"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.5-1.3-1.24-1.64-1.24-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.94.1-.73.39-1.23.71-1.52-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.01-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.09 1.15a10.74 10.74 0 0 1 5.62 0c2.15-1.45 3.08-1.15 3.08-1.15.62 1.55.23 2.7.12 2.98.72.78 1.16 1.78 1.16 3.01 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.09v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg>Code</a>
+            <a class="resource primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfOPR-MMp-gfvn1Sff6QFc4BFOShDRVi5dsJ5yNww1DRjW62g/viewform"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="7.5" ry="3"/><path d="M4.5 5v14c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V5M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></svg><strong>Dataset access</strong></a>
+            <a class="resource" href="https://huggingface.co/ucfzl/geo_ckpts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9M8 5.3l8 4.4"/></svg>Checkpoints</a>
+          </div>
+        </div>
+        <figure class="hero-match">
+          <div class="match-tile query-tile">
+            <img src="./assets/hero-query.webp" alt="Street panorama beside a railway overpass" width="194" height="97">
+            <span>Street-view query</span>
+          </div>
+          <div class="match-tile satellite-tile">
+            <img src="./assets/hero-satellite.webp" alt="Aerial view of the matching railway overpass" width="136" height="136">
+            <span>Matched satellite tile</span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="method" class="section shell">
+      <div class="section-heading">
+        <h2>Method</h2>
+        <p>Cross-view geo-localization matches street-view queries to satellite images of the same place. ProbInfoNCE learns a scale for each query and reference, so the contrastive score can account for the ambiguity of each pair. Appearance augmentation provides same-location examples across weather and daylight.</p>
+      </div>
+      <figure class="paper-figure">
+        <a href="./assets/method.webp" target="_blank" rel="noopener" aria-label="Open the full-size ProbInfoNCE method diagram">
+          <img src="./assets/method.webp" alt="A shared encoder embeds street-view queries and satellite references. A lightweight head predicts separate scales, and their sum replaces the global InfoNCE temperature." width="1541" height="442" loading="lazy">
+        </a>
+        <figcaption>A lightweight head predicts query and reference scales from their features. Their sum, with a small numerical constant, replaces the shared InfoNCE temperature.</figcaption>
+      </figure>
+    </section>
+
+    <section id="dataset" class="section tinted">
+      <div class="shell">
+        <div class="section-heading">
+          <h2>CAV-Geo dataset</h2>
+          <p>256K street-view locations and 440K satellite images across 11 cities. The Cross-Continent split trains outside North America and evaluates on North American cities.</p>
+        </div>
+        <div class="example">
+          <div class="example-views">
+            <figure class="sample">
+              <img src="./assets/original.webp" alt="Original daytime panorama of a parking lot and brick building" width="367" height="184" loading="lazy">
+              <figcaption>Original panorama</figcaption>
+            </figure>
+            <figure class="sample">
+              <img id="edited-image" src="./assets/fog.webp" alt="The same parking lot and brick building with synthetic fog" width="367" height="183" loading="lazy">
+              <figcaption id="edited-caption" aria-live="polite">Fog · FLUX edit</figcaption>
+            </figure>
+          </div>
+          <div class="conditions" role="group" aria-label="Synthetic appearance condition">
+            <button type="button" data-image="fog" data-description="synthetic fog" aria-pressed="true">Fog</button>
+            <button type="button" data-image="night" data-description="synthetic nighttime lighting" aria-pressed="false">Night</button>
+            <button type="button" data-image="snow" data-description="synthetic snow" aria-pressed="false">Snow</button>
+            <button type="button" data-image="rain-fog" data-description="synthetic rain and fog" aria-pressed="false">Rain + Fog</button>
+            <button type="button" data-image="rain-fog-night" data-description="synthetic rain, fog, and nighttime lighting" aria-pressed="false">Rain + Fog + Night</button>
+          </div>
+          <p class="image-credit">Street-view and satellite imagery &copy; Google. Weather and daylight variants are synthetic FLUX edits.</p>
+        </div>
+        <section aria-labelledby="more-panoramas">
+          <h3 id="more-panoramas">More CAV-Geo panoramas</h3>
+          <div class="panorama-grid">
+              <figure class="panorama-pair">
+                <img src="./assets/cav-01-original.webp" alt="Original panorama of a covered structure with a steel roof" width="576" height="288" loading="lazy">
+                <img src="./assets/cav-01-edit.webp" alt="FLUX-edited panorama of a covered structure with a steel roof" width="576" height="288" loading="lazy">
+                <figcaption><span>Original</span><span>FLUX edit</span></figcaption>
+              </figure>
+              <figure class="panorama-pair">
+                <img src="./assets/cav-02-original.webp" alt="Original panorama of an open parking lot" width="576" height="288" loading="lazy">
+                <img src="./assets/cav-02-edit.webp" alt="FLUX-edited panorama of an open parking lot" width="576" height="288" loading="lazy">
+                <figcaption><span>Original</span><span>FLUX edit</span></figcaption>
+              </figure>
+              <figure class="panorama-pair">
+                <img src="./assets/cav-03-original.webp" alt="Original panorama of a brick building beside an intersection" width="576" height="288" loading="lazy">
+                <img src="./assets/cav-03-edit.webp" alt="FLUX-edited panorama of a brick building beside an intersection" width="576" height="288" loading="lazy">
+                <figcaption><span>Original</span><span>FLUX edit</span></figcaption>
+              </figure>
+              <figure class="panorama-pair">
+                <img src="./assets/cav-04-original.webp" alt="Original panorama of a suburban street with detached houses" width="576" height="288" loading="lazy">
+                <img src="./assets/cav-04-edit.webp" alt="FLUX-edited panorama of a suburban street with detached houses" width="576" height="288" loading="lazy">
+                <figcaption><span>Original</span><span>FLUX edit</span></figcaption>
+              </figure>
+              <figure class="panorama-pair">
+                <img src="./assets/cav-05-original.webp" alt="Original panorama of a road with overhead power lines" width="576" height="288" loading="lazy">
+                <img src="./assets/cav-05-edit.webp" alt="FLUX-edited panorama of a road with overhead power lines" width="576" height="288" loading="lazy">
+                <figcaption><span>Original</span><span>FLUX edit</span></figcaption>
+              </figure>
+              <figure class="panorama-pair">
+                <img src="./assets/cav-06-original.webp" alt="Original panorama of a tree-lined road with a wooden fence" width="576" height="288" loading="lazy">
+                <img src="./assets/cav-06-edit.webp" alt="FLUX-edited panorama of a tree-lined road with a wooden fence" width="576" height="288" loading="lazy">
+                <figcaption><span>Original</span><span>FLUX edit</span></figcaption>
+              </figure>
+          </div>
+          <details class="more-panoramas">
+            <summary><span class="show-more">Show 6 more locations</span><span class="show-less">Show fewer locations</span></summary>
+            <div class="panorama-grid">
+              <figure class="panorama-pair">
+                <img src="./assets/cav-07-original.webp" alt="Original panorama of a low-rise commercial block" width="576" height="288" loading="lazy">
+                <img src="./assets/cav-07-edit.webp" alt="FLUX-edited panorama of a low-rise commercial block" width="576" height="288" loading="lazy">
+                <figcaption><span>Original</span><span>FLUX edit</span></figcaption>
+              </figure>
+              <figure class="panorama-pair">
+                <img src="./assets/cav-08-original.webp" alt="Original panorama of a curved building at a street corner" width="576" height="288" loading="lazy">
+                <img src="./assets/cav-08-edit.webp" alt="FLUX-edited panorama of a curved building at a street corner" width="576" height="288" loading="lazy">
+                <figcaption><span>Original</span><span>FLUX edit</span></figcaption>
+              </figure>
+              <figure class="panorama-pair">
+                <img src="./assets/cav-09-original.webp" alt="Original panorama of an intersection by tall apartment buildings" width="576" height="288" loading="lazy">
+                <img src="./assets/cav-09-edit.webp" alt="FLUX-edited panorama of an intersection by tall apartment buildings" width="576" height="288" loading="lazy">
+                <figcaption><span>Original</span><span>FLUX edit</span></figcaption>
+              </figure>
+              <figure class="panorama-pair">
+                <img src="./assets/cav-10-original.webp" alt="Original panorama of a street between a church and a curved building" width="576" height="288" loading="lazy">
+                <img src="./assets/cav-10-edit.webp" alt="FLUX-edited panorama of a street between a church and a curved building" width="576" height="288" loading="lazy">
+                <figcaption><span>Original</span><span>FLUX edit</span></figcaption>
+              </figure>
+              <figure class="panorama-pair">
+                <img src="./assets/cav-11-original.webp" alt="Original panorama of a broad intersection with brick buildings" width="576" height="288" loading="lazy">
+                <img src="./assets/cav-11-edit.webp" alt="FLUX-edited panorama of a broad intersection with brick buildings" width="576" height="288" loading="lazy">
+                <figcaption><span>Original</span><span>FLUX edit</span></figcaption>
+              </figure>
+              <figure class="panorama-pair">
+                <img src="./assets/cav-12-original.webp" alt="Original panorama of a street with parked cars" width="576" height="288" loading="lazy">
+                <img src="./assets/cav-12-edit.webp" alt="FLUX-edited panorama of a street with parked cars" width="576" height="288" loading="lazy">
+                <figcaption><span>Original</span><span>FLUX edit</span></figcaption>
+              </figure>
+            </div>
+          </details>
+        </section>
+      </div>
+    </section>
+
+    <section id="results" class="section shell">
+      <div class="section-heading">
+        <h2>Results</h2>
+        <p>Cross-view retrieval on standard benchmarks and under appearance variation in CAV-Geo.</p>
+      </div>
+      <div class="result-table benchmark" tabindex="0" role="region" aria-label="VIGOR results">
+        <table>
+          <caption>VIGOR</caption>
+          <colgroup><col></colgroup><colgroup span="5"></colgroup><colgroup span="5"></colgroup>
+          <thead>
+            <tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="5">Same-Area</th><th scope="colgroup" colspan="5">Cross-Area</th></tr>
+            <tr><th scope="col">R@1</th><th scope="col">R@5</th><th scope="col">R@10</th><th scope="col">R@1%</th><th scope="col">Hit Rate</th><th scope="col">R@1</th><th scope="col">R@5</th><th scope="col">R@10</th><th scope="col">R@1%</th><th scope="col">Hit Rate</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">SAFA<sup>†</sup></th>
+              <td>33.93</td><td>58.42</td><td>68.12</td><td>98.24</td><td>36.87</td><td>8.20</td><td>19.59</td><td>26.36</td><td>77.61</td><td>8.85</td></tr>
+            <tr><th scope="row">TransGeo</th>
+              <td>61.48</td><td>87.54</td><td>91.88</td><td>99.56</td><td>73.09</td><td>18.99</td><td>38.24</td><td>46.91</td><td>88.94</td><td>21.21</td></tr>
+            <tr><th scope="row">SAIG-D</th>
+              <td>65.23</td><td>88.08</td><td>—</td><td><span class="runner-up">99.68</span></td><td>74.11</td><td>33.05</td><td>55.94</td><td>—</td><td>94.64</td><td>36.71</td></tr>
+            <tr><th scope="row">GeoDTR</th>
+              <td>56.51</td><td>80.37</td><td>86.21</td><td>99.25</td><td>61.76</td><td>30.02</td><td>52.67</td><td>61.45</td><td>94.40</td><td>30.19</td></tr>
+            <tr><th scope="row">GeoDTR+</th>
+              <td>59.01</td><td>81.77</td><td>87.10</td><td>99.07</td><td>67.41</td><td>36.01</td><td>59.06</td><td>67.22</td><td>94.95</td><td>39.40</td></tr>
+            <tr><th scope="row">Sample4Geo</th>
+              <td><span class="runner-up">77.86</span></td><td><span class="runner-up">95.66</span></td><td><span class="runner-up">97.21</span></td><td>99.61</td><td><span class="runner-up">89.82</span></td><td><span class="runner-up">61.70</span></td><td><span class="runner-up">83.50</span></td><td><span class="runner-up">88.00</span></td><td><span class="runner-up">98.17</span></td><td><span class="runner-up">69.87</span></td></tr>
+            <tr class="reference-row"><th scope="row">PanoBEV<sup>*</sup></th>
+              <td>80.07</td><td>96.84</td><td>98.03</td><td>99.77</td><td>91.98</td><td>67.20</td><td>87.31</td><td>90.77</td><td>98.51</td><td>76.39</td></tr>
+            <tr class="reference-row"><th scope="row">Geo<sup>2</sup></th>
+              <td>81.59</td><td>96.53</td><td>98.62</td><td>99.68</td><td>90.35</td><td>66.71</td><td>87.34</td><td>91.02</td><td>98.25</td><td>72.13</td></tr>
+            <tr class="ours-row"><th scope="row">ProbInfoNCE</th>
+              <td><strong>81.92</strong></td><td><strong>97.46</strong></td><td><strong>98.35</strong></td><td><strong>99.72</strong></td><td><strong>94.13</strong></td><td><strong>70.10</strong></td><td><strong>89.60</strong></td><td><strong>92.39</strong></td><td><strong>98.55</strong></td><td><strong>79.73</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="result-table benchmark" tabindex="0" role="region" aria-label="CVUSA and CVACT results">
+        <table>
+          <caption>CVUSA and CVACT</caption>
+          <colgroup><col></colgroup><colgroup span="4"></colgroup><colgroup span="4"></colgroup><colgroup span="4"></colgroup>
+          <thead>
+            <tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="4">CVUSA</th><th scope="colgroup" colspan="4">CVACT Val</th><th scope="colgroup" colspan="4">CVACT Test</th></tr>
+            <tr><th scope="col">R@1</th><th scope="col">R@5</th><th scope="col">R@10</th><th scope="col">R@1%</th><th scope="col">R@1</th><th scope="col">R@5</th><th scope="col">R@10</th><th scope="col">R@1%</th><th scope="col">R@1</th><th scope="col">R@5</th><th scope="col">R@10</th><th scope="col">R@1%</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">SAFA<sup>†</sup></th>
+              <td>89.84</td><td>96.93</td><td>98.14</td><td>99.64</td><td>81.03</td><td>92.80</td><td>94.84</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><th scope="row">TransGeo</th>
+              <td>94.08</td><td>98.36</td><td>99.04</td><td>99.77</td><td>84.95</td><td>94.14</td><td>95.78</td><td>98.37</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><th scope="row">GeoDTR</th>
+              <td>93.76</td><td>98.47</td><td>99.22</td><td>99.85</td><td>85.43</td><td>94.81</td><td>96.11</td><td>98.26</td><td>62.96</td><td>87.35</td><td>90.70</td><td>98.61</td></tr>
+            <tr><th scope="row">GeoDTR+</th>
+              <td>95.05</td><td>98.42</td><td>98.92</td><td>99.77</td><td>87.76</td><td>95.50</td><td>96.50</td><td>98.32</td><td>67.75</td><td>90.15</td><td>92.73</td><td>98.53</td></tr>
+            <tr><th scope="row">SAIG-D<sup>†</sup></th>
+              <td>96.34</td><td>99.10</td><td>99.50</td><td>99.86</td><td>89.06</td><td>96.11</td><td>97.08</td><td><span class="runner-up">98.89</span></td><td>67.49</td><td>89.39</td><td>92.30</td><td>96.80</td></tr>
+            <tr><th scope="row">Sample4Geo</th>
+              <td><span class="runner-up">98.68</span></td><td><span class="runner-up">99.68</span></td><td><span class="runner-up">99.78</span></td><td><span class="runner-up">99.87</span></td><td><span class="runner-up">90.35</span></td><td><span class="runner-up">96.61</span></td><td><span class="runner-up">97.53</span></td><td>98.78</td><td><span class="runner-up">71.51</span></td><td><span class="runner-up">92.42</span></td><td><span class="runner-up">94.45</span></td><td><span class="runner-up">98.70</span></td></tr>
+            <tr class="reference-row"><th scope="row">PanoBEV<sup>*</sup></th>
+              <td>98.71</td><td>99.63</td><td>99.79</td><td>99.88</td><td>89.49</td><td>96.12</td><td>96.96</td><td>98.73</td><td>72.30</td><td>92.78</td><td>94.73</td><td>98.86</td></tr>
+            <tr class="reference-row"><th scope="row">Geo<sup>2</sup></th>
+              <td>98.83</td><td>99.72</td><td>99.79</td><td>99.91</td><td>94.36</td><td>97.41</td><td>97.97</td><td>99.05</td><td>75.08</td><td>94.89</td><td>95.77</td><td>99.01</td></tr>
+            <tr class="ours-row"><th scope="row">ProbInfoNCE</th>
+              <td><strong>99.24</strong></td><td><strong>99.76</strong></td><td><strong>99.83</strong></td><td><strong>99.90</strong></td><td><strong>92.56</strong></td><td><strong>97.47</strong></td><td><strong>98.10</strong></td><td><strong>98.93</strong></td><td><strong>74.06</strong></td><td><strong>94.18</strong></td><td><strong>95.79</strong></td><td><strong>98.95</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="result-table benchmark" tabindex="0" role="region" aria-label="Cross-dataset transfer results">
+        <table>
+          <caption>Cross-dataset transfer</caption>
+          <colgroup><col></colgroup><colgroup span="4"></colgroup><colgroup span="4"></colgroup>
+          <thead>
+            <tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="4">CVUSA → CVACT</th><th scope="colgroup" colspan="4">CVACT → CVUSA</th></tr>
+            <tr><th scope="col">R@1</th><th scope="col">R@5</th><th scope="col">R@10</th><th scope="col">R@1%</th><th scope="col">R@1</th><th scope="col">R@5</th><th scope="col">R@10</th><th scope="col">R@1%</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">SAFA<sup>†</sup></th>
+              <td>30.40</td><td>52.93</td><td>62.29</td><td>85.82</td><td>21.45</td><td>36.55</td><td>43.79</td><td>69.83</td></tr>
+            <tr><th scope="row">TransGeo</th>
+              <td>37.81</td><td>61.57</td><td>69.86</td><td>89.14</td><td>17.45</td><td>32.49</td><td>40.48</td><td>69.14</td></tr>
+            <tr><th scope="row">GeoDTR</th>
+              <td>43.72</td><td>66.99</td><td>74.61</td><td>91.83</td><td>29.85</td><td>49.25</td><td>57.11</td><td>82.47</td></tr>
+            <tr><th scope="row">GeoDTR+</th>
+              <td><span class="runner-up">60.16</span></td><td><span class="runner-up">79.97</span></td><td>84.67</td><td>94.48</td><td><span class="runner-up">52.56</span></td><td><span class="runner-up">73.08</span></td><td><span class="runner-up">79.82</span></td><td><span class="runner-up">94.80</span></td></tr>
+            <tr><th scope="row">SAIG-D<sup>†</sup></th>
+              <td>15.29</td><td>33.07</td><td>42.14</td><td>72.95</td><td>18.97</td><td>35.60</td><td>44.28</td><td>75.33</td></tr>
+            <tr><th scope="row">Sample4Geo</th>
+              <td>56.62</td><td>77.79</td><td><span class="runner-up">87.02</span></td><td><span class="runner-up">94.69</span></td><td>44.95</td><td>64.36</td><td>72.10</td><td>90.65</td></tr>
+            <tr class="reference-row"><th scope="row">PanoBEV<sup>*</sup></th>
+              <td>65.79</td><td>86.17</td><td>90.33</td><td>96.70</td><td>29.30</td><td>50.61</td><td>59.99</td><td>86.70</td></tr>
+            <tr class="reference-row"><th scope="row">Geo<sup>2</sup></th>
+              <td>63.17</td><td>82.53</td><td>87.88</td><td>95.09</td><td>55.14</td><td>73.58</td><td>80.03</td><td>95.33</td></tr>
+            <tr class="ours-row"><th scope="row">ProbInfoNCE</th>
+              <td><strong>65.65</strong></td><td><strong>86.36</strong></td><td><strong>90.27</strong></td><td><strong>96.89</strong></td><td><strong>55.72</strong></td><td><strong>76.07</strong></td><td><strong>82.82</strong></td><td><strong>96.23</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Scores are percentages. † marks polar transformation and * marks reproduced results. Shaded rows use additional inputs and models. Bold and underlined scores mark the best and second-best among ranked methods.</p>
+      <div class="result-table">
+        <table>
+          <caption>CAV-Geo R@1 (%) with matched Dual + query-to-query training</caption>
+          <thead>
+            <tr><th scope="col" rowspan="2">Test split</th><th scope="colgroup" colspan="2">InfoNCE</th><th scope="colgroup" colspan="2">ProbInfoNCE</th></tr>
+            <tr><th scope="col">Original</th><th scope="col">FLUX</th><th scope="col">Original</th><th scope="col">FLUX</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Same-Area</th><td>62.66</td><td>56.48</td><td><strong>67.35</strong></td><td><strong>63.58</strong></td></tr>
+            <tr><th scope="row">Cross-Continent</th><td>18.78</td><td>15.39</td><td><strong>22.02</strong></td><td><strong>18.32</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Retrieval examples</h3>
+      <figure class="paper-figure">
+        <a href="./assets/retrieval.webp" target="_blank" rel="noopener" aria-label="Open the full-size retrieval comparison">
+          <img src="./assets/retrieval.webp" alt="Top-three satellite retrievals for original and FLUX-edited panoramas. ProbInfoNCE retrieves the correct location first in all four illustrated queries." width="1447" height="697" loading="lazy">
+        </a>
+        <figcaption>Top-three satellite matches from ProbInfoNCE and Sample4Geo on original and edited queries. Green outlines mark correct matches.</figcaption>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>
