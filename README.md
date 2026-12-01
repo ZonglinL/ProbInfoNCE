@@ -6,6 +6,8 @@ Zonglin Lyu, Xiaohan Zhang, Yancheng Zhang, Guangyu Sun, Safwan Wshah, Chen Chen
 
 Training and evaluation code for ProbInfoNCE cross-view geo-localization on CAV-Geo, VIGOR, CVACT, and CVUSA.
 
+[Project page](https://zonglinl.github.io/ProbInfoNCE/)
+
 ## Request dataset access
 
 1. Complete the **[CAV-Geo and VIGOR dataset access form](https://docs.google.com/forms/d/e/1FAIpQLSfOPR-MMp-gfvn1Sff6QFc4BFOShDRVi5dsJ5yNww1DRjW62g/viewform)**. Enter your full name, full university or research institution name, and institutional email. Review the non-commercial academic research and no-redistribution terms and select **Agree** to request access.
