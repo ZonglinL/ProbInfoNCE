@@ -12,3 +12,19 @@ conditions.addEventListener('click', (event) => {
   image.alt = `The same parking lot and brick building with ${selected.dataset.description}`;
   caption.textContent = `${selected.textContent} · FLUX edit`;
 });
+
+const copyCitation = document.querySelector('#copy-bibtex');
+const citationEntry = document.querySelector('#bibtex-entry');
+const citationStatus = document.querySelector('#citation-status');
+
+if (navigator.clipboard) {
+  copyCitation.hidden = false;
+  copyCitation.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(citationEntry.textContent);
+      citationStatus.textContent = 'BibTeX copied.';
+    } catch {
+      citationStatus.textContent = 'Select the BibTeX text to copy it.';
+    }
+  });
+}

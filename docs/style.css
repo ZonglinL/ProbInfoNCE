@@ -108,6 +108,13 @@ td strong { color: var(--blue); }
 .table-note { margin: .7rem 0 1.5rem; color: var(--body); font-size: .9rem; }
 h3 { margin: 2rem 0 1.05rem; font-size: 1.57rem; }
 
+.citation-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+.citation-header button { cursor: pointer; }
+.citation-header button[hidden] { display: none; }
+.citation-code { margin: .85rem 0 0; padding: clamp(.8rem, 3vw, 1.4rem); border: 1px solid var(--border); border-radius: .85rem; background: var(--wash); white-space: pre-wrap; overflow-wrap: anywhere; font-size: .88rem; }
+.citation-status { color: var(--body); margin-top: .4rem; font-size: .9rem; }
+.citation-status:empty { margin-top: 0; }
+
 @media (max-width: 49rem) {
   .hero-grid, .section-heading { grid-template-columns: 1fr; }
   .hero-match { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }

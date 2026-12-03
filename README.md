@@ -6,7 +6,7 @@ Zonglin Lyu, Xiaohan Zhang, Yancheng Zhang, Guangyu Sun, Safwan Wshah, Chen Chen
 
 Training and evaluation code for ProbInfoNCE cross-view geo-localization on CAV-Geo, VIGOR, CVACT, and CVUSA.
 
-[Project page](https://zonglinl.github.io/ProbInfoNCE/)
+[Paper](https://arxiv.org/abs/2612.02623) · [Project page](https://zonglinl.github.io/ProbInfoNCE/)
 
 ## Request dataset access
 
@@ -96,3 +96,17 @@ python -m probinfonce.evaluate --dataset cvusa  --split val   --data-root data/c
 CAV-Geo and VIGOR report Original and FLUX metrics by default. Add `--view original` or `--view flux` to run one view. Metrics are percentages and include R@1, R@5, R@10, and R@1%. CAV-Geo and VIGOR also report the benchmark Hit Rate.
 
 Geographic hard-negative sampling follows [Sample4Geo](https://github.com/Skyy93/Sample4Geo).
+
+## BibTeX
+
+```bibtex
+@misc{lyu2026rethinkingcrossviewgeolocalization,
+  title         = {Rethinking Cross-View Geo-Localization: A Probabilistic Motivation},
+  author        = {Lyu, Zonglin and Zhang, Xiaohan and Zhang, Yancheng and Sun, Guangyu and Wshah, Safwan and Chen, Chen},
+  year          = {2026},
+  eprint        = {2612.02623},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.02623}
+}
+```
